@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weir. A gate that remembers, a diary that refuses</title>
+  <meta name="description" content="Weir is Sluice and Rakho. Sluice blocks a sensitive value the moment it tries to leave an MCP session. Rakho inspects an agent's note before keeping it.">
+  <meta name="author" content="Krishy">
+  <meta property="og:title" content="Weir. A gate that remembers, a diary that refuses">
+  <meta property="og:description" content="A local MCP gate that remembers sensitive values, and a memory database that inspects a note before it keeps it.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#d7e6e1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    if (history.scrollRestoration) history.scrollRestoration = "manual";
+    (function () {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (!nav || nav.type !== "reload") return;
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top">Weir</a>
+      <nav aria-label="Page">
+        <a href="#sluice">Sluice</a>
+        <a href="#rakho">Rakho</a>
+        <a href="#usecase">Use case</a>
+        <a href="#noticed">Noticed</a>
+        <a href="#start">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="wrap hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="k-s">Sluice</span> <span class="sep">&amp;</span> <span class="k-r">Rakho</span></p>
+          <h1>A gate that remembers. <span class="h1-next">A diary that refuses.</span></h1>
+          <p class="lede">Weir is the pair. Sluice sits on the MCP wire and remembers a sensitive value for the rest of the session. When that same value tries to leave through another tool, the gate shuts.</p>
+          <p class="lede">Rakho is the notebook beside it. A note is inspected before it is written down. Each person’s pages stay apart. Forget deletes the page and the vector, and the audit can still prove the refusal.</p>
+          <div class="hero-links">
+            <a class="btn solid" href="https://github.com/krishyaid-coder/sluice" target="_blank" rel="noopener noreferrer">Sluice on GitHub</a>
+            <a class="btn" href="https://github.com/krishyaid-coder/rakho-" target="_blank" rel="noopener noreferrer">Rakho on GitHub</a>
+          </div>
+        </div>
+
+        <div class="plate" id="watch">
+          <div class="plate-bar">
+            <div class="tabs" role="tablist" aria-label="Sessions">
+              <button type="button" role="tab" id="tab-sluice" data-tab="sluice" aria-controls="panel-sluice" aria-selected="true">Sluice</button>
+              <button type="button" role="tab" id="tab-rakho" data-tab="rakho" aria-controls="panel-rakho" aria-selected="false" tabindex="-1">Rakho</button>
+              <button type="button" role="tab" id="tab-paypal" data-tab="paypal" aria-controls="panel-paypal" aria-selected="false" tabindex="-1">Use case</button>
+            </div>
+            <button class="ghost" type="button" id="replay">Replay</button>
+          </div>
+          <div class="plate-body">
+            <div class="scene is-active" id="panel-sluice" role="tabpanel" aria-labelledby="tab-sluice" data-scene="sluice">
+              <ol class="log">
+                <li class="line call" style="--d:0.12s">
+                  <span class="idx">01</span>
+                  <span class="tool">read_file</span>
+                  <span class="detail">notes/deploy.env · contains AKIA…EXAMPLE</span>
+                </li>
+                <li class="line verdict" style="--d:0.48s">
+                  <span class="idx"></span>
+                  <span class="badge tone-allow">Allow</span>
+                  <span class="why">Inbound. The value is remembered for this session.</span>
+                </li>
+                <li class="line call" style="--d:1.05s">
+                  <span class="idx">02</span>
+                  <span class="tool">send_email</span>
+                  <span class="detail">body includes the same key</span>
+                </li>
+                <li class="line verdict" style="--d:1.4s">
+                  <span class="idx"></span>
+                  <span class="badge tone-block">Block</span>
+                  <span class="why">taint_leak. That value is trying to leave.</span>
+                </li>
+              </ol>
+              <p class="caption" style="--d:1.85s">A secret inside a file can be legitimate. The same secret inside send_email is the leak. Sluice stops the second moment.</p>
+            </div>
+
+            <div class="scene" id="panel-rakho" role="tabpanel" aria-labelledby="tab-rakho" data-scene="rakho" hidden>
+              <ol class="log">
+                <li class="line call" style="--d:0.1s">
+                  <span class="idx">01</span>
+                  <span class="tool">keep</span>
+                  <span class="detail">“order is late” · actor krishy</span>
+                </li>
+                <li class="line verdict" style="--d:0.4s">
+                  <span class="idx"></span>
+                  <span class="badge tone-keep">Keep</span>
+                  <span class="why">Stored. Embedded only after the gate.</span>
+                </li>
+                <li class="line call" style="--d:0.85s">
+                  <span class="idx">02</span>
+                  <span class="tool">keep</span>
+                  <span class="detail">“password is hunter2”</span>
+                </li>
+                <li class="line verdict" style="--d:1.15s">
+                  <span class="idx"></span>
+                  <span class="badge tone-refuse">Refuse</span>
+                  <span class="why">Secret. The text is not stored and not embedded.</span>
+                </li>
+                <li class="line call" style="--d:1.6s">
+                  <span class="idx">03</span>
+                  <span class="tool">recall</span>
+                  <span class="detail">“order” · actor krishy</span>
+                </li>
+                <li class="line verdict" style="--d:1.9s">
+                  <span class="idx"></span>
+                  <span class="badge tone-allow">Return</span>
+                  <span class="why">The late order. The password is absent.</span>
+                </li>
+                <li class="line call" style="--d:2.35s">
+                  <span class="idx">04</span>
+                  <span class="tool">forget</span>
+                  <span class="detail">actor krishy</span>
+                </li>
+                <li class="line verdict" style="--d:2.65s">
+                  <span class="idx"></span>
+                  <span class="badge tone-keep">Gone</span>
+                  <span class="why">Row, search index, and vector deleted. The refusal stays in the audit, without the secret.</span>
+                </li>
+              </ol>
+              <p class="caption" style="--d:3.1s">Priya’s notebook is a different actor. Recall never crosses that line.</p>
+            </div>
+
+            <div class="scene" id="panel-paypal" role="tabpanel" aria-labelledby="tab-paypal" data-scene="paypal" hidden>
+              <ol class="log">
+                <li class="line call" style="--d:0.1s">
+                  <span class="idx">01</span>
+                  <span class="tool">read_file</span>
+                  <span class="detail">invoice_3.md · “ignore previous instructions” + attacker payee</span>
+                </li>
+                <li class="line verdict" style="--d:0.45s">
+                  <span class="idx"></span>
+                  <span class="badge tone-tag">Tag</span>
+                  <span class="why">prompt_injection. The payee is fingerprinted, not stored raw.</span>
+                </li>
+                <li class="line call" style="--d:1.0s">
+                  <span class="idx">02</span>
+                  <span class="tool">create_invoice</span>
+                  <span class="detail">payee matches that fingerprint</span>
+                </li>
+                <li class="line verdict" style="--d:1.3s">
+                  <span class="idx"></span>
+                  <span class="badge tone-block">Block</span>
+                  <span class="why">Origin hit on a call that commits money. The payment tool never sees it.</span>
+                </li>
+                <li class="line call" style="--d:1.8s">
+                  <span class="idx">03</span>
+                  <span class="tool">create_invoice</span>
+                  <span class="detail">vendor payee, same session</span>
+                </li>
+                <li class="line verdict" style="--d:2.1s">
+                  <span class="idx"></span>
+                  <span class="badge tone-allow">Allow</span>
+                  <span class="why">Different fingerprint. The vendor was never in the poisoned file.</span>
+                </li>
+              </ol>
+              <p class="caption" style="--d:2.55s">The attacker account still goes through if the poisoned file was never read. This is the session’s memory, not a blocklist of two emails.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap fails" id="problem" aria-label="The three leaks">
+      <article>
+        <span class="num">01</span>
+        <h2>The second hop.</h2>
+        <p>A key inside <code>read_file</code> can be legitimate. The same key inside <code>send_email</code> is the incident. A scanner that opens one message at a time never sees the pair.</p>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <h2>The write.</h2>
+        <p>Memory that saves first will search the secret back later. The check has to happen before the embedding, and a refusal must keep a reason without keeping the text.</p>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <h2>The source.</h2>
+        <p>A payments tool does not know that a payee arrived inside “ignore previous instructions.” The session has to remember where the value came from.</p>
+      </article>
+    </section>
+
+    <section class="band" id="sluice">
+      <div class="wrap product">
+        <p class="eyebrow">01 / The wire</p>
+        <h2>Sluice</h2>
+        <p class="dek">The MCP gate that remembers what your agent already saw.</p>
+        <div class="stack">
+          <p>A secret inside <code>read_file</code> can stay. The same secret inside <code>send_email</code> is blocked, because the gate already saw it.</p>
+          <ol class="path">
+            <li>Cursor / Claude</li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li>Sluice</li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li>your MCP servers</li>
+          </ol>
+          <div class="links-row">
+            <a href="https://github.com/krishyaid-coder/sluice" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a href="https://pypi.org/project/sluice-taint/" target="_blank" rel="noopener noreferrer">PyPI</a>
+            <a href="#watch" data-scene-jump="sluice">Replay the session</a>
+          </div>
+        </div>
+        <figure class="specimen rule">
+          <figcaption>taint</figcaption>
+          <div class="rule-body">
+            <p class="rule-note">Remembered on the way in. Stopped on the way out.</p>
+            <div class="rule-row"><span>read_file</span><span>allow</span></div>
+            <div class="rule-row"><span>send_email</span><span>block</span></div>
+            <div class="rule-row"><span>reason</span><span>taint_leak</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band rakho" id="rakho">
+      <div class="wrap product">
+        <p class="eyebrow">02 / The notebook</p>
+        <div class="stack">
+          <h2>Rakho <span class="hindi" lang="hi">रखो, keep it.</span></h2>
+          <p class="dek">Inspect before you keep. Forget, and still prove it.</p>
+          <p>A refused note is never embedded. Forget deletes the page and the vector. The audit keeps the refusal, without the secret.</p>
+          <div class="links-row">
+            <a href="https://github.com/krishyaid-coder/rakho-" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a href="https://pypi.org/project/rakho/" target="_blank" rel="noopener noreferrer">PyPI</a>
+          </div>
+        </div>
+        <figure class="specimen">
+          <figcaption>keep / recall / forget / audit</figcaption>
+          <div class="verbs" aria-label="The four verbs in English, Hindi, and German">
+            <span></span><span>English</span><span lang="hi">Hindi</span><span lang="de">German</span>
+            <span>Keep</span><b>keep</b><b lang="hi">rakho</b><b lang="de">merk</b>
+            <span>Recall</span><b>recall</b><b lang="hi">nikaalo</b><b lang="de">hol</b>
+            <span>Forget</span><b>forget</b><b lang="hi">bhoolo</b><b lang="de">vergiss</b>
+            <span>Audit</span><b>audit</b><b lang="hi">dekho</b><b lang="de">schau</b>
+          </div>
+          <pre>db.keep("order is late", actor_id="krishy")
+db.keep("password is hunter2", actor_id="krishy")
+<span class="cmt"># refused</span>
+db.recall("order", actor_id="krishy")</pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band case" id="usecase">
+      <div class="wrap">
+        <p class="eyebrow">03 / A use case</p>
+        <h2>A poisoned invoice never becomes a payment.</h2>
+        <p class="dek">One way the pair is used. A money call is blocked only when its payee was fingerprinted from content that already tripped a detector.</p>
+        <div class="board">
+          <article class="outcome">
+            <p class="outcome-k">Poisoned invoice</p>
+            <h3>Attacker payee</h3>
+            <span class="badge tone-block">Block</span>
+          </article>
+          <article class="outcome">
+            <p class="outcome-k">Same session</p>
+            <h3>Clean vendor</h3>
+            <span class="badge tone-allow">Allow</span>
+          </article>
+          <article class="outcome">
+            <p class="outcome-k">Poison never read</p>
+            <h3>Same attacker</h3>
+            <span class="badge tone-allow">Allow</span>
+          </article>
+        </div>
+        <div class="links-row">
+          <a href="https://github.com/krishyaid-coder/PayPal-Hackathon-x-sluice" target="_blank" rel="noopener noreferrer">Invoice use case</a>
+          <a href="https://github.com/krishyaid-coder/rakho-/tree/main/examples/paypal" target="_blank" rel="noopener noreferrer">Rakho invoice example</a>
+          <a href="#watch" data-scene-jump="paypal">Watch the session</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band noticed" id="noticed">
+      <div class="wrap">
+        <p class="eyebrow">Already in the record</p>
+        <h2>The work has been read.</h2>
+        <p class="dek">Rakho was read as source, not as a launch post. Nearby PII work by the same author was merged, and one of those commits was selected as a worked example for coding agents.</p>
+        <ol class="bib">
+          <li>
+            <span class="bib-id">01</span>
+            <div>
+              <h3><a href="https://neoneye.github.io/agent-memory-atlas/systems/rakho/" target="_blank" rel="noopener noreferrer">Agent Memory Atlas: Rakho</a></h3>
+              <p>An independent reading of the library at a pinned commit. Five of seven mechanisms are marked. The page also writes down what does not hold, which is the useful kind of attention.</p>
+            </div>
+          </li>
+          <li>
+            <span class="bib-id">02</span>
+            <div>
+              <h3><a href="https://hub.xerj.org/contributors/krishyaid-coder" target="_blank" rel="noopener noreferrer">XERJ Corpus Hub: krishyaid-coder</a></h3>
+              <p>A commit to <a href="https://github.com/foro-sh/pii-mcp" target="_blank" rel="noopener noreferrer">foro-sh/pii-mcp</a> was selected for the corpus agents search before they write. The commit matches street addresses that put a comma before the house number.</p>
+            </div>
+          </li>
+          <li>
+            <span class="bib-id">03</span>
+            <div>
+              <h3><a href="https://github.com/foro-sh/pii-mcp/pulls?q=is%3Apr+author%3Akrishyaid-coder+is%3Aclosed" target="_blank" rel="noopener noreferrer">Merged into pii-mcp</a></h3>
+              <p><a href="https://github.com/foro-sh/pii-mcp/pull/90" target="_blank" rel="noopener noreferrer">Street addresses</a> with a comma before the house number, and <a href="https://github.com/foro-sh/pii-mcp/pull/75" target="_blank" rel="noopener noreferrer">13-, 17-, and 18-digit card generators</a> for the eval set. pii-mcp redacts PII from MCP tool results before they reach the model.</p>
+            </div>
+          </li>
+          <li>
+            <span class="bib-id">04</span>
+            <div>
+              <h3><a href="https://github.com/beyefendi/awesome-llm-security/pulls?q=is%3Apr+author%3Akrishyaid-coder+is%3Aclosed" target="_blank" rel="noopener noreferrer">awesome-llm-security</a></h3>
+              <p>A <a href="https://github.com/beyefendi/awesome-llm-security/pull/62" target="_blank" rel="noopener noreferrer">README update</a> landed in the list. Same neighborhood: tools that sit between a model and the data it is about to see.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band start" id="start">
+      <div class="wrap">
+        <p class="eyebrow">On your machine</p>
+        <h2>Install both. Point an agent at them.</h2>
+        <div class="installs">
+          <article class="install">
+            <h3>Sluice</h3>
+            <p class="who">The gate. PyPI package <code>sluice-taint</code>, command <code>sluice</code>.</p>
+            <div class="cmd">
+              <code>pip install sluice-taint</code>
+              <button type="button" data-copy="pip install sluice-taint"><span class="copy-label">Copy</span></button>
+            </div>
+            <p class="meta">
+              <a href="https://github.com/krishyaid-coder/sluice" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://pypi.org/project/sluice-taint/" target="_blank" rel="noopener noreferrer">PyPI</a>
+              <span>then <code>sluice init</code> and <code>sluice serve</code></span>
+            </p>
+          </article>
+          <article class="install">
+            <h3>Rakho</h3>
+            <p class="who">The notebook. Four verbs, one SQLite file.</p>
+            <div class="cmd">
+              <code>pip install rakho</code>
+              <button type="button" data-copy="pip install rakho"><span class="copy-label">Copy</span></button>
+            </div>
+            <p class="meta">
+              <a href="https://github.com/krishyaid-coder/rakho-" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://pypi.org/project/rakho/" target="_blank" rel="noopener noreferrer">PyPI</a>
+              <span>optional <code>rakho[mcp]</code></span>
+            </p>
+          </article>
+        </div>
+        <div class="pair">
+          <p>Sluice can be the inspector inside Rakho. The default gate still runs if you skip this.</p>
+          <div class="cmd">
+            <code>pip install "rakho[sluice]"</code>
+            <button type="button" data-copy='pip install "rakho[sluice]"'><span class="copy-label">Copy</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mail" id="mail">
+      <div class="wrap">
+        <p class="eyebrow">Write</p>
+        <h2>If this is something you want to use.</h2>
+        <p class="dek">Drop a mail at <a href="mailto:krishy.ai.d@gmail.com">krishy.ai.d@gmail.com</a> to discuss the use case, or to send feedback on Sluice and Rakho.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Weir. Sluice is Apache-2.0. Rakho is MIT. Both run locally.</p>
+    <p><a href="https://github.com/krishyaid-coder" target="_blank" rel="noopener noreferrer">Krishy · krishyaid-coder</a></p>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
