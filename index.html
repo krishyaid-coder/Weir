@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>
     document.documentElement.classList.add("js");
     if (history.scrollRestoration) history.scrollRestoration = "manual";
@@ -37,17 +37,30 @@
         <a href="#rakho">Rakho</a>
         <a href="#usecase">Use case</a>
         <a href="#noticed">Noticed</a>
+        <a href="#pipeline">Pipeline</a>
         <a href="#start">Install</a>
       </nav>
     </div>
   </header>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <main id="content">
-    <section class="wrap hero" id="top">
+    <section class="hero-pin" id="top">
+      <div class="hero-sticky">
+        <div class="hero-pin-progress" aria-hidden="true"><span id="heroPinProgress"></span></div>
+        <div class="scene-indicator" aria-hidden="true">
+          <span class="scene-dot" data-i="0"></span>
+          <span class="scene-dot" data-i="1"></span>
+          <span class="scene-dot" data-i="2"></span>
+        </div>
+        <div class="wrap hero">
+          <div class="hero-watermark" aria-hidden="true">WEIR</div>
+          <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="kicker"><span class="k-s">Sluice</span> <span class="sep">&amp;</span> <span class="k-r">Rakho</span></p>
-          <h1>A gate that remembers. <span class="h1-next">A diary that refuses.</span></h1>
+          <h1><span class="h1-line"><span class="word">A</span> <span class="word">gate</span> <span class="word">that</span> <span class="word">remembers.</span></span> <span class="h1-next"><span class="word">A</span> <span class="word">diary</span> <span class="word">that</span> <span class="word">refuses.</span></span></h1>
           <p class="lede">Weir is the pair. Sluice sits on the MCP wire and remembers a sensitive value for the rest of the session. When that same value tries to leave through another tool, the gate shuts.</p>
           <p class="lede">Rakho is the notebook beside it. A note is inspected before it is written down. Each person’s pages stay apart. Forget deletes the page and the vector, and the audit can still prove the refusal.</p>
           <div class="hero-links">
@@ -176,24 +189,60 @@
           </div>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
-    <section class="wrap fails" id="problem" aria-label="The three leaks">
-      <article>
-        <span class="num">01</span>
-        <h2>The second hop.</h2>
-        <p>A key inside <code>read_file</code> can be legitimate. The same key inside <code>send_email</code> is the incident. A scanner that opens one message at a time never sees the pair.</p>
-      </article>
-      <article>
-        <span class="num">02</span>
-        <h2>The write.</h2>
-        <p>Memory that saves first will search the secret back later. The check has to happen before the embedding, and a refusal must keep a reason without keeping the text.</p>
-      </article>
-      <article>
-        <span class="num">03</span>
-        <h2>The source.</h2>
-        <p>A payments tool does not know that a payee arrived inside “ignore previous instructions.” The session has to remember where the value came from.</p>
-      </article>
+    <div class="feed-bridge" aria-hidden="true">
+      <span class="feed-bridge-label">every call leaves a verdict</span>
+    </div>
+
+    <section class="feed" aria-label="Live decisions">
+      <div class="wrap feed-wrap">
+        <div class="feed-head">
+          <span class="feed-live"><span class="feed-live-dot"></span>Live feed</span>
+          <span class="feed-meta">Session <code>sess_ab14…c9</code> &middot; last 24 decisions</span>
+        </div>
+        <div class="feed-window" id="feedWindow" aria-hidden="true">
+          <ol class="feed-list" id="feedList"></ol>
+        </div>
+        <div class="feed-legend">
+          <span><span class="dot allow"></span>allow</span>
+          <span><span class="dot block"></span>block</span>
+          <span><span class="dot tag"></span>tag</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="interlude" id="interlude" aria-hidden="true">
+      <div class="interlude-sticky">
+        <p class="interlude-eyebrow"><span></span>The problem</p>
+        <h2 class="interlude-word">
+          <span class="iw-line iw-1">STOP THE</span>
+          <span class="iw-line iw-2">SECOND HOP.</span>
+        </h2>
+        <p class="interlude-caption">A scanner that opens one message at a time never sees the pair.</p>
+      </div>
+    </section>
+
+    <section id="problem" aria-label="The three leaks">
+      <div class="wrap fails">
+        <article>
+          <span class="num">01</span>
+          <h2>The second hop.</h2>
+          <p>A key inside <code>read_file</code> can be legitimate. The same key inside <code>send_email</code> is the incident. A scanner that opens one message at a time never sees the pair.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h2>The write.</h2>
+          <p>Memory that saves first will search the secret back later. The check has to happen before the embedding, and a refusal must keep a reason without keeping the text.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h2>The source.</h2>
+          <p>A payments tool does not know that a payee arrived inside “ignore previous instructions.” The session has to remember where the value came from.</p>
+        </article>
+      </div>
     </section>
 
     <section class="band" id="sluice">
@@ -325,6 +374,44 @@ db.recall("order", actor_id="krishy")</pre>
       </div>
     </section>
 
+    <section class="band pipeline" id="pipeline" aria-label="In the pipeline">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eb-dot"></span>In the pipeline</p>
+        <h2>Three collaborations. <span class="h2-mute">Not ready to name yet.</span></h2>
+        <p class="dek">Three teams are wiring Weir into their own agent stacks right now. Each one answers a different question we could not answer alone, a different corner of the same problem. We will name them when the wire is proven, not before.</p>
+        <ol class="pipeline-grid">
+          <li class="pipe-card">
+            <div class="pipe-head">
+              <span class="pipe-num">01</span>
+              <span class="pipe-tag">Identity &amp; intent</span>
+            </div>
+            <h3>The authority side.</h3>
+            <p>Signed receipts on every tool call, so Sluice can refuse a hop by who the caller is, not only by what the value looks like.</p>
+            <span class="pipe-status"><span></span>Wiring in progress</span>
+          </li>
+          <li class="pipe-card">
+            <div class="pipe-head">
+              <span class="pipe-num">02</span>
+              <span class="pipe-tag">Policy &amp; proof</span>
+            </div>
+            <h3>The reason side.</h3>
+            <p>A live clause lookup behind each refusal, so an audit row answers both what was blocked and which rule said so, down to the paragraph.</p>
+            <span class="pipe-status"><span></span>Dry runs underway</span>
+          </li>
+          <li class="pipe-card">
+            <div class="pipe-head">
+              <span class="pipe-num">03</span>
+              <span class="pipe-tag">Runtime &amp; replay</span>
+            </div>
+            <h3>The execution side.</h3>
+            <p>A gated runtime that receives a single allow, runs once, keeps the receipt. Rakho writes only the redacted trace. Nothing leaks through replay.</p>
+            <span class="pipe-status"><span></span>Interface frozen</span>
+          </li>
+        </ol>
+        <p class="pipe-fine">Each integration lands as a worked example in the repos first, then a short write-up here. No launch posts, no logos on a wall. The proof is a passing test and a signed receipt.</p>
+      </div>
+    </section>
+
     <section class="band start" id="start">
       <div class="wrap">
         <p class="eyebrow">On your machine</p>
@@ -380,6 +467,6 @@ db.recall("order", actor_id="krishy")</pre>
     <p>Weir. Sluice is Apache-2.0. Rakho is MIT. Both run locally.</p>
     <p><a href="https://github.com/krishyaid-coder" target="_blank" rel="noopener noreferrer">Krishy · krishyaid-coder</a></p>
   </footer>
-  <script src="site.js"></script>
+  <script src="site.js?v=7"></script>
 </body>
 </html>
