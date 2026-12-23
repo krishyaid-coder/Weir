@@ -206,6 +206,11 @@
 
   function updateHeroPin() {
     if (!heroPin) return;
+    var sticky = heroPin.querySelector(".hero-sticky");
+    if (!sticky || getComputedStyle(sticky).position !== "sticky") {
+      if (heroPinBar) heroPinBar.style.setProperty("--p", "0%");
+      return;
+    }
     var rect = heroPin.getBoundingClientRect();
     var total = heroPin.offsetHeight - window.innerHeight;
     var scrolled = clamp(-rect.top, 0, total);
