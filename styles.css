@@ -2192,3 +2192,55 @@ h1 .h1-next::after {
     border-bottom: none;
   }
 }
+
+/* -------- 04 / A collaboration — ADAP x Sluice --------
+ * Framed video with a poster still and a short caption below it.
+ * Matches the dark band aesthetic; no accent flourish on the frame.
+ */
+
+.band.collab .wrap { max-width: 1120px; }
+
+.collab-player {
+  margin: 36px auto 24px;
+  max-width: 980px;
+  padding: 10px;
+  background: #0d0d0e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 20px 60px -20px rgba(0,0,0,0.6);
+}
+
+.collab-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.collab-caption {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 6px 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(230, 230, 232, 0.72);
+}
+
+.collab-caption-k {
+  font-family: var(--mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  color: rgba(230, 230, 232, 0.5);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+}
+
+.collab-caption-v { flex: 1 1 auto; }
+
+@media (max-width: 720px) {
+  .collab-player { margin: 24px auto 16px; padding: 6px; border-radius: 10px; }
+  .collab-video { border-radius: 6px; }
+  .collab-caption { flex-direction: column; gap: 2px; padding: 10px 4px 2px; }
+}
