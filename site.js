@@ -386,6 +386,26 @@
     });
   }
 
+  var collabCover = document.querySelector(".collab-cover");
+  var collabPlay = document.querySelector(".collab-play");
+  var collabVideo = document.querySelector(".collab-video");
+  if (collabCover && collabVideo) {
+    var startCollab = function () {
+      collabCover.hidden = true;
+      if (collabPlay) collabPlay.hidden = true;
+      collabVideo.controls = true;
+      var play = collabVideo.play();
+      if (play && play.catch) play.catch(function () {});
+    };
+    collabCover.addEventListener("click", startCollab);
+    if (collabPlay) collabPlay.addEventListener("click", startCollab);
+    collabVideo.addEventListener("ended", function () {
+      collabVideo.controls = false;
+      collabCover.hidden = false;
+      if (collabPlay) collabPlay.hidden = false;
+    });
+  }
+
   var revealNodes = document.querySelectorAll(".fails article, .band");
   if ("IntersectionObserver" in window) {
     var reveal = new IntersectionObserver(

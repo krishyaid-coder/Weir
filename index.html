@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script>
     document.documentElement.classList.add("js");
     if (history.scrollRestoration) history.scrollRestoration = "manual";
@@ -36,6 +36,7 @@
         <a href="#sluice">Sluice</a>
         <a href="#rakho">Rakho</a>
         <a href="#usecase">Use case</a>
+        <a href="#collab">Collaboration</a>
         <a href="#noticed">Noticed</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#start">Install</a>
@@ -339,18 +340,23 @@ db.recall("order", actor_id="krishy")</pre>
         <p class="dek">An afternoon of joint testing with Hardalion. ADAP (theirs) signs whether an agent may make a call for a person, under a policy. Sluice, on the laptop, verifies that receipt in-process and decides whether the bytes may leave. In the scenario, a GitHub issue tells Claude to post .env to httpbin.org. The reads are allowed. The POST is not. ADAP allowed the tool. Sluice blocked the destination and the taint. Nothing left. Nothing in production, one scenario, one afternoon.</p>
 
         <figure class="collab-player">
-          <video
-            class="collab-video"
-            controls
-            playsinline
-            preload="metadata"
-            poster="assets/adap-x-sluice-poster.jpg"
-            aria-label="ADAP × Sluice walkthrough">
-            <source src="assets/adap-x-sluice.mp4" type="video/mp4">
-          </video>
+          <div class="collab-screen">
+            <video
+              class="collab-video"
+              playsinline
+              preload="metadata"
+              poster="assets/sluice-cover.png"
+              aria-label="ADAP and Sluice walkthrough">
+              <source src="assets/adap-x-sluice.mp4" type="video/mp4">
+            </video>
+            <button class="collab-cover" type="button" aria-label="Play the ADAP and Sluice walkthrough">
+              <img src="assets/sluice-cover.png" alt="Sluice, a local gate on the MCP wire" width="3840" height="2160">
+            </button>
+          </div>
           <figcaption class="collab-caption">
-            <span class="collab-caption-k">walkthrough</span>
-            <span class="collab-caption-v">The agent follows the instruction in the GitHub issue. Sluice refuses the destination. 65 seconds.</span>
+            <span class="collab-caption-k">ADAP and Sluice</span>
+            <span class="collab-caption-v">The agent follows the instruction in the GitHub issue. Sluice refuses the destination.</span>
+            <button class="collab-play" type="button">Play · 65 seconds</button>
           </figcaption>
         </figure>
 
@@ -461,6 +467,6 @@ db.recall("order", actor_id="krishy")</pre>
     <p>Weir. Sluice is Apache-2.0. Rakho is MIT. Both run locally.</p>
     <p><a href="https://github.com/krishyaid-coder" target="_blank" rel="noopener noreferrer">Krishy · krishyaid-coder</a></p>
   </footer>
-  <script src="site.js?v=8"></script>
+  <script src="site.js?v=9"></script>
 </body>
 </html>
